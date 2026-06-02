@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serly · Ad Report · 29 Apr – 28 Mei 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f7f8fa;
+  --white: #ffffff;
+  --border: #e8eaee;
+  --border-light: #f0f2f5;
+  --text: #1a1d23;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --green: #16a34a;
+  --green-bg: #f0fdf4;
+  --green-border: #bbf7d0;
+  --amber: #d97706;
+  --amber-bg: #fffbeb;
+  --amber-border: #fde68a;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --red-border: #fecaca;
+  --blue: #2563eb;
+  --blue-bg: #eff6ff;
+  --blue-border: #bfdbfe;
+  --slate: #64748b;
+  --slate-bg: #f8fafc;
+  --accent: #2563eb;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* LAYOUT */
+.page { max-width: 1080px; margin: 0 auto; padding: 48px 32px 80px; }
+
+/* HEADER */
+.header {
+  margin-bottom: 40px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.header-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.4px;
+}
+.header-period {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.header-period .dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; }
+.header-period span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  letter-spacing: 0.3px;
+}
+
+/* SECTION */
+.section { margin-top: 40px; }
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.section-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  width: 28px;
+}
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.section-line { flex: 1; height: 1px; background: var(--border-light); }
+
+/* KPI GRID */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.kpi-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px 16px;
+}
+.kpi-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+  margin-bottom: 8px;
+}
+.kpi-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+.kpi-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+.kpi-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-top: 6px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.tag-green { background: var(--green-bg); color: var(--green); }
+.tag-amber { background: var(--amber-bg); color: var(--amber); }
+.tag-red { background: var(--red-bg); color: var(--red); }
+.tag-blue { background: var(--blue-bg); color: var(--blue); }
+.tag-slate { background: var(--slate-bg); color: var(--slate); border: 1px solid var(--border); }
+
+/* TABLE */
+.table-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+table { width: 100%; border-collapse: collapse; }
+thead tr { background: var(--bg); }
+th {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 12px 16px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafbfc; }
+.mono { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+.camp-name { font-weight: 500; font-size: 13px; }
+.camp-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* STATUS PILL */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.pill-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.pill-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.pill-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+.pill-slate { background: var(--slate-bg); color: var(--slate); border: 1px solid var(--border); }
+.pill-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+/* VERDICT */
+.verdict {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.3px;
+}
+.v-scale { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.v-refresh { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.v-pause { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+
+/* COMPARISON BARS */
+.compare-block {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+}
+.compare-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 18px;
+}
+.compare-row { margin-bottom: 16px; }
+.compare-row:last-child { margin-bottom: 0; }
+.compare-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.compare-name { font-size: 12px; font-weight: 500; color: var(--text); }
+.compare-val { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-secondary); }
+.bar-track {
+  height: 8px;
+  background: var(--bg);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+.bar-fill { height: 100%; border-radius: 4px; }
+.bar-blue { background: #93c5fd; }
+.bar-green { background: #86efac; }
+.bar-amber { background: #fcd34d; }
+.compare-note {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--blue-bg);
+  border-radius: 6px;
+  border: 1px solid var(--blue-border);
+}
+
+/* INSIGHT GRID */
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.insight-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 18px 16px;
+}
+.insight-icon { font-size: 18px; margin-bottom: 8px; }
+.insight-title { font-size: 12.5px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+.insight-body { font-size: 12px; color: var(--text-secondary); line-height: 1.55; }
+
+/* PO GRID */
+.po-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.po-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.po-head {
+  padding: 13px 18px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  border-bottom: 1px solid var(--border);
+}
+.po-head.prob { color: var(--red); background: var(--red-bg); }
+.po-head.opp { color: var(--green); background: var(--green-bg); }
+.po-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-light);
+  align-items: flex-start;
+}
+.po-item:last-child { border-bottom: none; }
+.po-n {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.prob .po-n { color: var(--red); }
+.opp .po-n { color: var(--green); }
+.po-strong { font-size: 12.5px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.po-desc { font-size: 11.5px; color: var(--text-secondary); line-height: 1.5; }
+
+/* ACTION TABLE */
+.action-why { font-size: 12px; color: var(--text-secondary); }
+.action-name { font-size: 13px; font-weight: 500; }
+.action-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.timeline {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--blue-bg);
+  color: var(--blue);
+  border: 1px solid var(--blue-border);
+  white-space: nowrap;
+}
+
+/* HIGHLIGHT */
+.highlight-box {
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: #92400e;
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+/* METRIC DIFF */
+.diff-better { color: var(--green); font-weight: 600; }
+.diff-worse { color: var(--red); font-weight: 600; }
+
+/* FOOTER */
+.footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .insight-grid { grid-template-columns: 1fr; }
+  .po-grid { grid-template-columns: 1fr; }
+  .page { padding: 28px 16px 60px; }
+  .header-top { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="header-label">Meta Ads · Performance Report</div>
+        <h1>Serly — Campaign Report</h1>
+      </div>
+      <div class="header-period">
+        <div class="dot"></div>
+        <span>29 Apr – 28 Mei 2026 · 30 hari</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. ACCOUNT OVERVIEW -->
+  <div class="section">
+    <div class="section-heading">
+      <span class="section-number">01</span>
+      <span class="section-title">Account Overview</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Spend</div>
+        <div class="kpi-value">1,236,693</div>
+        <div class="kpi-sub">IDR · 2 kampanye aktif</div>
+        <span class="kpi-tag tag-slate">30 hari</span>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Impressions</div>
+        <div class="kpi-value">185,553</div>
+        <div class="kpi-sub">Reach: 97,927</div>
+        <span class="kpi-tag tag-slate">Freq. 1.90×</span>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Hasil (CTWA)</div>
+        <div class="kpi-value">184</div>
+        <div class="kpi-sub">Conversation started 7d</div>
+        <span class="kpi-tag tag-green">CBO 114 · ABO 70</span>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Cost / Hasil</div>
+        <div class="kpi-value">6,721</div>
+        <div class="kpi-sub">IDR per konversasi</div>
+        <span class="kpi-tag tag-amber">Perlu diturunkan</span>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">CPM Akun</div>
+        <div class="kpi-value">6,665</div>
+        <div class="kpi-sub">IDR per 1.000 tayang</div>
+        <span class="kpi-tag tag-slate">CBO lebih mahal</span>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">CP1KR (Cost/1K Reach)</div>
+        <div class="kpi-value">12,628</div>
+        <div class="kpi-sub">IDR per 1.000 reach</div>
+        <span class="kpi-tag tag-slate">Akun avg</span>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Frekuensi Akun</div>
+        <div class="kpi-value">1.90×</div>
+        <div class="kpi-sub">CBO 2.06× · ABO 1.40×</div>
+        <span class="kpi-tag tag-amber">CBO mulai jenuh</span>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Kampanye Aktif</div>
+        <div class="kpi-value">2 / 22</div>
+        <div class="kpi-sub">20 kampanye zero spend</div>
+        <span class="kpi-tag tag-red">Perlu dibersihkan</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CAMPAIGN BREAKDOWN -->
+  <div class="section">
+    <div class="section-heading">
+      <span class="section-number">02</span>
+      <span class="section-title">Campaign Breakdown — Ranked by Cost/Hasil</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Kampanye</th>
+            <th>Spend (IDR)</th>
+            <th>Hasil</th>
+            <th>Cost/Hasil (IDR)</th>
+            <th>CPM (IDR)</th>
+            <th>Frekuensi</th>
+            <th>Reach</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono" style="color:var(--green); font-weight:600;">1</td>
+            <td>
+              <div class="camp-name">ABO – Interaksi – 19 Mei – 60K</div>
+              <div class="camp-sub">CTWA · Manual budget per ad set</div>
+            </td>
+            <td class="mono">440,697</td>
+            <td class="mono" style="color:var(--green);">70</td>
+            <td class="mono" style="color:var(--green); font-weight:600;">6,295</td>
+            <td class="mono">5,495</td>
+            <td class="mono">1.40×</td>
+            <td class="mono">57,122</td>
+            <td><span class="pill pill-green"><span class="pill-dot"></span>Top Performer</span></td>
+          </tr>
+          <tr>
+            <td class="mono" style="color:var(--amber); font-weight:600;">2</td>
+            <td>
+              <div class="camp-name">CBO 27/04/26</div>
+              <div class="camp-sub">CTWA · CBO Rp60K/hari</div>
+            </td>
+            <td class="mono">795,996</td>
+            <td class="mono" style="color:var(--amber);">114</td>
+            <td class="mono" style="color:var(--amber); font-weight:600;">6,982</td>
+            <td class="mono" style="color:var(--amber);">7,555</td>
+            <td class="mono" style="color:var(--amber);">2.06×</td>
+            <td class="mono">51,175</td>
+            <td><span class="pill pill-amber"><span class="pill-dot"></span>Budget Drain</span></td>
+          </tr>
+          <tr style="opacity:0.4;">
+            <td class="mono">—</td>
+            <td>
+              <div class="camp-name" style="color:var(--text-muted);">20 Kampanye Lainnya</div>
+              <div class="camp-sub">Jan 2025 – Apr 2026 · zero spend</div>
+            </td>
+            <td class="mono" style="color:var(--text-muted);">0</td>
+            <td class="mono" style="color:var(--text-muted);">—</td>
+            <td class="mono" style="color:var(--text-muted);">—</td>
+            <td class="mono" style="color:var(--text-muted);">—</td>
+            <td class="mono" style="color:var(--text-muted);">—</td>
+            <td class="mono" style="color:var(--text-muted);">—</td>
+            <td><span class="pill pill-slate"><span class="pill-dot"></span>Tidak Aktif</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Comparison bars -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;">
+      <div class="compare-block">
+        <div class="compare-title">Distribusi Spend</div>
+        <div class="compare-row">
+          <div class="compare-meta">
+            <span class="compare-name">CBO 27/04/26</span>
+            <span class="compare-val">Rp795,996 · 64.4%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-amber" style="width:64.4%"></div></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-meta">
+            <span class="compare-name">ABO – 19 Mei</span>
+            <span class="compare-val">Rp440,697 · 35.6%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-green" style="width:35.6%"></div></div>
+        </div>
+      </div>
+      <div class="compare-block">
+        <div class="compare-title">Distribusi Hasil</div>
+        <div class="compare-row">
+          <div class="compare-meta">
+            <span class="compare-name">CBO 27/04/26</span>
+            <span class="compare-val">114 hasil · 62.0%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-amber" style="width:62%"></div></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-meta">
+            <span class="compare-name">ABO – 19 Mei</span>
+            <span class="compare-val">70 hasil · 38.0%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-green" style="width:38%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <span>💡</span>
+      <span>CBO mengambil <strong>64.4% spend</strong> tapi hanya menghasilkan <strong>62% dari total hasil</strong>. ABO lebih efisien: spend 35.6% → 38% hasil. Cost/Hasil ABO <strong>Rp687 lebih murah</strong> dari CBO.</span>
+    </div>
+  </div>
+
+  <!-- 3. AD SET & AUDIENCE -->
+  <div class="section">
+    <div class="section-heading">
+      <span class="section-number">03</span>
+      <span class="section-title">Ad Set & Audience — Key Insights</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="insight-icon">📈</div>
+        <div class="insight-title">ABO — Audience Belum Jenuh</div>
+        <div class="insight-body">Frekuensi 1.40× dan CPM Rp5,495 menandakan audience ABO masih fresh. Ada ruang untuk scale budget 30–50% tanpa risiko kenaikan CPM signifikan.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">⚠️</div>
+        <div class="insight-title">CBO — Audience Mulai Jenuh</div>
+        <div class="insight-body">Frekuensi 2.06× dan CPM Rp7,555 — 37% lebih mahal dari ABO. Audience CBO kemungkinan overlap dengan ABO karena target serupa (SulSel CTWA).</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">💸</div>
+        <div class="insight-title">Budget Mismatch</div>
+        <div class="insight-body">CBO dapat porsi spend 64% tapi efisiensinya lebih rendah. Redistribusi sebagian budget ke ABO berpotensi menurunkan avg Cost/Hasil akun.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">🗂️</div>
+        <div class="insight-title">20 Kampanye Mati di Akun</div>
+        <div class="insight-body">Fragmentasi akun yang tinggi. Archive semua kampanye zero-spend untuk mempermudah analisis, menghindari aktivasi tidak sengaja, dan menjaga kebersihan akun.</div>
+      </div>
+      <div class="insight-card" style="grid-column: span 2;">
+        <div class="insight-icon">🎯</div>
+        <div class="insight-title">Tidak Ada Data CTR / CPC di Export Ini</div>
+        <div class="insight-body">File export periode ini tidak menyertakan kolom CTR, CPC, dan CPP. Untuk analisis CTR yang akurat, gunakan export dengan kustom kolom dari Meta Ads Manager yang menyertakan metrics klik. Berdasarkan data periode sebelumnya (3 Mei – 1 Jun), CTR kedua kampanye ada di kisaran 0.27–0.31% — di bawah benchmark CTWA Indonesia (0.5–1.5%).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. AD CREATIVE -->
+  <div class="section">
+    <div class="section-heading">
+      <span class="section-number">04</span>
+      <span class="section-title">Ad Creative — Verdict</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kampanye</th>
+            <th>Spend (IDR)</th>
+            <th>Hasil</th>
+            <th>Cost/Hasil (IDR)</th>
+            <th>CPM (IDR)</th>
+            <th>Frekuensi</th>
+            <th>Verdict</th>
+            <th>Alasan (1 kalimat)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="camp-name">ABO – Interaksi – 19 Mei</div>
+              <div class="camp-sub">CTWA · Berlangsung</div>
+            </td>
+            <td class="mono">440,697</td>
+            <td class="mono" style="color:var(--green);">70</td>
+            <td class="mono" style="color:var(--green);">6,295</td>
+            <td class="mono">5,495</td>
+            <td class="mono">1.40×</td>
+            <td><span class="verdict v-scale">↑ SCALE</span></td>
+            <td style="font-size:12px; color:var(--text-secondary);">Cost/hasil terbaik, CPM rendah, audience belum jenuh — naikkan budget 30% sekarang.</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="camp-name">CBO 27/04/26</div>
+              <div class="camp-sub">CTWA · Berlangsung</div>
+            </td>
+            <td class="mono">795,996</td>
+            <td class="mono" style="color:var(--amber);">114</td>
+            <td class="mono" style="color:var(--amber);">6,982</td>
+            <td class="mono" style="color:var(--amber);">7,555</td>
+            <td class="mono" style="color:var(--amber);">2.06×</td>
+            <td><span class="verdict v-refresh">↻ REFRESH</span></td>
+            <td style="font-size:12px; color:var(--text-secondary);">Frekuensi tinggi dan CPM mahal menandakan creative/audience jenuh — masukkan creative baru dan perluas target audience.</td>
+          </tr>
+          <tr style="opacity:0.4;">
+            <td>
+              <div class="camp-name" style="color:var(--text-muted);">20 Kampanye Lainnya</div>
+              <div class="camp-sub">Zero spend · Tidak delivery</div>
+            </td>
+            <td class="mono" style="color:var(--text-muted);">0</td>
+            <td class="mono" style="color:var(--text-muted);">—</td>
+            <td class="mono" style="color:var(--text-muted);">—</td>
+            <td class="mono" style="color:var(--text-muted);">—</td>
+            <td class="mono" style="color:var(--text-muted);">—</td>
+            <td><span class="verdict v-pause">⏸ ARCHIVE</span></td>
+            <td style="font-size:12px; color:var(--text-muted);">Semua tidak aktif — archive untuk membersihkan akun.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 5. PROBLEMS & OPPORTUNITIES -->
+  <div class="section">
+    <div class="section-heading">
+      <span class="section-number">05</span>
+      <span class="section-title">Problems & Opportunities</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="po-grid">
+      <div class="po-box">
+        <div class="po-head prob">🔴 Top 5 Masalah</div>
+        <div class="po-item">
+          <span class="po-n">P1</span>
+          <div>
+            <div class="po-strong">CBO boros: CPM 37% lebih mahal dari ABO</div>
+            <div class="po-desc">CPM CBO Rp7,555 vs ABO Rp5,495. Dengan spend 64%, CBO harusnya mendominasi hasil — tapi selisihnya hanya 44 konversasi lebih banyak dari ABO yang dapat 36% budget.</div>
+          </div>
+        </div>
+        <div class="po-item">
+          <span class="po-n">P2</span>
+          <div>
+            <div class="po-strong">Frekuensi CBO 2.06× — audience jenuh</div>
+            <div class="po-desc">Orang yang sama sudah lihat iklan CBO rata-rata 2× lebih. Ini bisa menurunkan CTR, menaikkan CPM, dan memboroskan budget pada audience yang tidak lagi responsif.</div>
+          </div>
+        </div>
+        <div class="po-item">
+          <span class="po-n">P3</span>
+          <div>
+            <div class="po-strong">20 kampanye mati mengacaukan akun</div>
+            <div class="po-desc">Dari 22 kampanye, 20 tidak aktif. Ini membuat laporan sulit dibaca, rentan salah aktifkan kampanye lama, dan menyulitkan audit performa.</div>
+          </div>
+        </div>
+        <div class="po-item">
+          <span class="po-n">P4</span>
+          <div>
+            <div class="po-strong">Tidak ada variasi creative yang diuji</div>
+            <div class="po-desc">Kedua kampanye berjalan tanpa A/B test terstruktur. Tidak diketahui format mana (video, gambar, carousel) yang paling efektif untuk audience ini.</div>
+          </div>
+        </div>
+        <div class="po-item">
+          <span class="po-n">P5</span>
+          <div>
+            <div class="po-strong">Alokasi budget tidak proporsional</div>
+            <div class="po-desc">Kampanye yang lebih efisien (ABO) justru mendapat budget lebih sedikit (Rp440K vs Rp796K). Potensi hasil lebih besar terbuang karena salah distribusi budget.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="po-box">
+        <div class="po-head opp">🟢 Top 5 Peluang</div>
+        <div class="po-item">
+          <span class="po-n">O1</span>
+          <div>
+            <div class="po-strong">Scale ABO +30–50% budget sekarang</div>
+            <div class="po-desc">Frekuensi 1.40× dan CPM Rp5,495 memberi ruang scale yang aman. Estimasi +20–30 hasil/bulan tanpa kenaikan Cost/Hasil signifikan.</div>
+          </div>
+        </div>
+        <div class="po-item">
+          <span class="po-n">O2</span>
+          <div>
+            <div class="po-strong">Buat Lookalike dari CTWA converters</div>
+            <div class="po-desc">Custom audience dari 184 orang yang sudah mulai percakapan. LAL 1–3% biasanya 20–40% lebih murah CPM-nya vs cold audience.</div>
+          </div>
+        </div>
+        <div class="po-item">
+          <span class="po-n">O3</span>
+          <div>
+            <div class="po-strong">Refresh creative CBO — video 15–20 detik</div>
+            <div class="po-desc">Inject creative baru untuk menurunkan frekuensi efektif dan CPM. Format video pendek di Reels/Stories biasanya CPM 20–35% lebih murah dari feed.</div>
+          </div>
+        </div>
+        <div class="po-item">
+          <span class="po-n">O4</span>
+          <div>
+            <div class="po-strong">Ekspansi audience CBO ke kota tier-2</div>
+            <div class="po-desc">Jika CBO fokus di kota besar SulSel, perluas ke kota tier-2 (Parepare, Palopo, Bone). Biasanya CPM lebih murah, persaingan lebih rendah.</div>
+          </div>
+        </div>
+        <div class="po-item">
+          <span class="po-n">O5</span>
+          <div>
+            <div class="po-strong">Archive 20 kampanye lama — bersihkan akun</div>
+            <div class="po-desc">Akun bersih = optimasi lebih cepat, laporan lebih mudah, dan tidak ada risiko aktivasi tidak sengaja kampanye dengan anggaran lama.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ACTION PLAN -->
+  <div class="section">
+    <div class="section-heading">
+      <span class="section-number">06</span>
+      <span class="section-title">Action Plan — 7–14 Hari ke Depan</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>Kenapa</th>
+            <th>Timeline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="action-name">Naikkan budget ABO – 19 Mei sebesar +30%</div>
+              <div class="action-sub">Dari ~Rp14.7K/hari → ~Rp19K/hari</div>
+            </td>
+            <td class="action-why">Cost/hasil terbaik (Rp6,295), frekuensi 1.40× masih aman, audience belum jenuh. Paling safe untuk scale sekarang.</td>
+            <td><span class="timeline">Hari 1–2</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="action-name">Archive 20 kampanye zero-spend</div>
+              <div class="action-sub">Jan 2025 – Apr 2026 campaigns</div>
+            </td>
+            <td class="action-why">Bersihkan akun dari fragmentasi. Laporan jadi lebih jelas dan tidak ada risiko salah aktifkan kampanye lama.</td>
+            <td><span class="timeline">Hari 1–3</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="action-name">Inject 2 creative baru ke CBO 27/04</div>
+              <div class="action-sub">Video 15–20 detik + 1 gambar copy baru</div>
+            </td>
+            <td class="action-why">CPM CBO Rp7,555 dan frekuensi 2.06× — tanda jenuh. Creative baru bisa turunkan CPM 10–20% dan meningkatkan engagement rate.</td>
+            <td><span class="timeline">Hari 2–4</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="action-name">Buat Custom Audience + Lookalike 1–3%</div>
+              <div class="action-sub">Source: WhatsApp conversation starters (184 orang)</div>
+            </td>
+            <td class="action-why">LAL dari konverter aktual biasanya 20–40% lebih murah CPM. Uji langsung di ABO atau ad set baru di CBO.</td>
+            <td><span class="timeline">Hari 3–6</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="action-name">Perbaiki ad copy — CTA lebih jelas + urgency</div>
+              <div class="action-sub">"Chat sekarang, dapatkan [benefit spesifik]"</div>
+            </td>
+            <td class="action-why">CTR estimasi masih rendah (~0.28%). Copy yang lebih direct dan spesifik bisa push CTR ke 0.5%+ dan menurunkan CPC secara otomatis.</td>
+            <td><span class="timeline">Hari 3–7</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="action-name">Evaluasi CBO di hari ke-14</div>
+              <div class="action-sub">Jika Cost/Hasil masih > Rp8,000 → pertimbangkan kurangi budget</div>
+            </td>
+            <td class="action-why">Setelah creative baru + LAL diuji, tentukan apakah CBO perlu dilanjut, dikurangi budgetnya, atau dikonsolidasi ke ABO.</td>
+            <td><span class="timeline">Hari 12–14</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Serly · Meta Ads Report · 29 Apr – 28 Mei 2026</span>
+    <span>2 kampanye aktif · 184 total hasil CTWA</span>
+    <span>Source: Meta Ads Manager CSV Export</span>
+  </div>
+
+</div>
+</body>
+</html>
